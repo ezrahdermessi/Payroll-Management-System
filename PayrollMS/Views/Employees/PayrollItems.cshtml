@@ -1,0 +1,89 @@
+@model IEnumerable<PayrollMS.Models.EmployeePayrollItem>
+
+@{
+    var employee = ViewBag.Employee as PayrollMS.Models.Employee;
+    var payrollItems = ViewBag.PayrollItems as List<PayrollMS.Models.PayrollItem>;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Payroll Items - @employee?.FirstName @employee?.LastName</h2>
+        <small class="text-muted">Employee No: @employee?.EmployeeNo</small>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i> Back
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Add Payroll Item</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="AddPayrollItem" method="post">
+                    <input type="hidden" name="employeeId" value="@employee?.Id" />
+                    <div class="mb-3">
+                        <label class="form-label">Payroll Item</label>
+                        <select name="payrollItemId" class="form-select" required>
+                            <option value="">Select Item</option>
+                            @foreach (var item in payrollItems ?? new List<PayrollMS.Models.PayrollItem>())
+                            {
+                                <option value="@item.Id">@item.Name (@item.Type)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount</label>
+                        <input type="number" name="amount" step="0.01" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i> Add Item
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Current Items</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Item</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.PayrollItem?.Name</td>
+                                <td>@item.Amount.ToString("N2")</td>
+                                <td>
+                                    <form asp-action="RemovePayrollItem" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Remove this item?')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-3">No payroll items assigned</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

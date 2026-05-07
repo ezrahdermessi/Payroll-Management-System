@@ -1,0 +1,90 @@
+@model IEnumerable<PayrollMS.Models.PayrollRunDetail>
+
+@{
+    ViewData["Title"] = "My Payslips";
+    var employee = ViewBag.Employee as PayrollMS.Models.Employee;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Payslips</h2>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Employee Information</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3">
+                <small class="text-muted">Employee No</small>
+                <p class="mb-0 fw-bold">@employee?.EmployeeNo</p>
+            </div>
+            <div class="col-md-3">
+                <small class="text-muted">Name</small>
+                <p class="mb-0">@employee?.FirstName @employee?.LastName</p>
+            </div>
+            <div class="col-md-3">
+                <small class="text-muted">Department</small>
+                <p class="mb-0">@employee?.Department</p>
+            </div>
+            <div class="col-md-3">
+                <small class="text-muted">Position</small>
+                <p class="mb-0">@employee?.Position</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Payslip History</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Period</th>
+                        <th>Pay Date</th>
+                        <th>Basic Salary</th>
+                        <th>Allowances</th>
+                        <th>Gross Pay</th>
+                        <th>Deductions</th>
+                        <th>Net Pay</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var payslip in Model)
+                    {
+                        <tr>
+                            <td>
+                                @payslip.PayrollRun?.PayPeriodStart.ToString("MMM yyyy")
+                            </td>
+                            <td>@payslip.PayrollRun?.PayDate.ToString("dd MMM yyyy")</td>
+                            <td>@payslip.BasicSalary.ToString("N2")</td>
+                            <td>@payslip.TotalAllowances.ToString("N2")</td>
+                            <td><strong>@payslip.GrossPay.ToString("N2")</strong></td>
+                            <td class="text-danger">@payslip.TotalDeductions.ToString("N2")</td>
+                            <td><strong class="text-success">@payslip.NetPay.ToString("N2")</strong></td>
+                            <td>
+                                <a asp-action="ViewPayslip" asp-route-id="@payslip.Id" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                                <a asp-controller="Payroll" asp-action="DownloadPayslip" asp-route-id="@payslip.Id" class="btn btn-sm btn-outline-success" target="_blank">
+                                    <i class="fas fa-download"></i> Download
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">No payslips available</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

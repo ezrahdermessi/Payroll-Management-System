@@ -1,0 +1,101 @@
+@model IEnumerable<PayrollMS.Models.Position>
+
+@{
+    ViewData["Title"] = "Positions";
+    var departments = ViewBag.Departments as List<PayrollMS.Models.Department>;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Positions</h2>
+    <div>
+        <a asp-controller="Settings" asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i> Back to Settings
+        </a>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Add New Position</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="CreatePosition" method="post">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <input type="text" name="name" class="form-control" placeholder="Position Name" required>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" name="code" class="form-control" placeholder="Code (e.g. MGR)" required>
+                        </div>
+                        <div class="col-md-3">
+                            <select name="departmentId" class="form-select">
+                                <option value="">No Department</option>
+                                @foreach (var dept in departments ?? new List<PayrollMS.Models.Department>())
+                                {
+                                    <option value="@dept.Id">@dept.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pos in Model)
+                {
+                    <tr>
+                        <td><strong>@pos.Code</strong></td>
+                        <td>@pos.Name</td>
+                        <td>@(pos.Department?.Name ?? "General")</td>
+                        <td>
+                            @if (pos.IsActive)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactive</span>
+                            }
+                        </td>
+                        <td>
+                            <form asp-action="DeletePosition" method="post" style="display:inline;">
+                                <input type="hidden" name="id" value="@pos.Id">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this position?')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">No positions found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

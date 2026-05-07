@@ -1,0 +1,197 @@
+@model IEnumerable<PayrollMS.Models.SalaryAdvance>
+
+@{
+    var employee = ViewBag.Employee as PayrollMS.Models.Employee;
+    var pendingRequests = Model.Where(m => m.Status == "Pending").ToList();
+    var activeRequests = Model.Where(m => m.Status == "Approved").ToList();
+    var repaidRequests = Model.Where(m => m.Status == "Repaid").ToList();
+    var rejectedRequests = Model.Where(m => m.Status == "Rejected").ToList();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>My Salary Advances</h2>
+        <small class="text-muted">Employee: @employee?.FirstName @employee?.LastName</small>
+    </div>
+    @if (!activeRequests.Any())
+    {
+        <a asp-action="Apply" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i> Apply for Advance
+        </a>
+    }
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (pendingRequests.Any())
+{
+    <div class="card shadow-sm mb-4 border-warning">
+        <div class="card-header bg-warning bg-opacity-10">
+            <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Pending Requests</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Request Date</th>
+                        <th>Amount</th>
+                        <th>Installments</th>
+                        <th>Monthly Deduction</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in pendingRequests)
+                    {
+                        <tr>
+                            <td>@item.RequestDate.ToString("dd MMM yyyy")</td>
+                            <td>@item.Amount.ToString("N2")</td>
+                            <td>@item.InstallmentMonths months</td>
+                            <td>@item.MonthlyDeduction.ToString("N2")</td>
+                            <td><span class="badge bg-warning">Pending</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (activeRequests.Any())
+{
+    <div class="card shadow-sm mb-4 border-success">
+        <div class="card-header bg-success bg-opacity-10">
+            <h5 class="mb-0"><i class="fas fa-spinner me-2"></i>Active (Being Deducted)</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Request Date</th>
+                        <th>Amount</th>
+                        <th>Installments</th>
+                        <th>Monthly Deduction</th>
+                        <th>Total Deducted</th>
+                        <th>Remaining</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in activeRequests)
+                    {
+                        var remaining = item.Amount - item.TotalDeducted;
+                        <tr>
+                            <td>@item.RequestDate.ToString("dd MMM yyyy")</td>
+                            <td>@item.Amount.ToString("N2")</td>
+                            <td>@item.InstallmentMonths months</td>
+                            <td>@item.MonthlyDeduction.ToString("N2")</td>
+                            <td>@item.TotalDeducted.ToString("N2")</td>
+                            <td>@remaining.ToString("N2")</td>
+                            <td><span class="badge bg-success">Active</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else if (!pendingRequests.Any())
+{
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle me-2"></i>You have no active salary advance being deducted.
+    </div>
+}
+
+@if (repaidRequests.Any())
+{
+    <div class="card shadow-sm mb-4 border-info">
+        <div class="card-header bg-info bg-opacity-10">
+            <h5 class="mb-0"><i class="fas fa-check-circle me-2"></i>Repaid Advances</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Request Date</th>
+                        <th>Amount</th>
+                        <th>Installments</th>
+                        <th>Total Deducted</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in repaidRequests)
+                    {
+                        <tr>
+                            <td>@item.RequestDate.ToString("dd MMM yyyy")</td>
+                            <td>@item.Amount.ToString("N2")</td>
+                            <td>@item.InstallmentMonths months</td>
+                            <td>@item.TotalDeducted.ToString("N2")</td>
+                            <td><span class="badge bg-info">Repaid</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (rejectedRequests.Any())
+{
+    <div class="card shadow-sm mb-4 border-danger">
+        <div class="card-header bg-danger bg-opacity-10">
+            <h5 class="mb-0"><i class="fas fa-times-circle me-2"></i>Rejected Requests</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Request Date</th>
+                        <th>Amount</th>
+                        <th>Installments</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in rejectedRequests)
+                    {
+                        <tr>
+                            <td>@item.RequestDate.ToString("dd MMM yyyy")</td>
+                            <td>@item.Amount.ToString("N2")</td>
+                            <td>@item.InstallmentMonths months</td>
+                            <td>@(item.Remarks ?? "-")</td>
+                            <td><span class="badge bg-danger">Rejected</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="card shadow-sm">
+        <div class="card-body text-center py-5">
+            <i class="fas fa-wallet fa-4x text-muted mb-3"></i>
+            <h5>No Salary Advance Requests</h5>
+            <p class="text-muted">You haven't applied for any salary advance yet.</p>
+            <a asp-action="Apply" class="btn btn-primary">Apply for Advance</a>
+        </div>
+    </div>
+}

@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4">Reports</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-file-invoice-dollar fa-3x text-primary mb-3"></i>
+                <h5>Payroll Summary</h5>
+                <p class="text-muted">View payroll summaries by period</p>
+                <a asp-action="PayrollSummary" asp-controller="Reports" class="btn btn-outline-primary">
+                    <i class="fas fa-eye me-2"></i> View Report
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-users fa-3x text-success mb-3"></i>
+                <h5>Employee Summary</h5>
+                <p class="text-muted">View all employee details and salaries</p>
+                <a asp-action="EmployeeSummary" asp-controller="Reports" class="btn btn-outline-success">
+                    <i class="fas fa-eye me-2"></i> View Report
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-calendar-alt fa-3x text-warning mb-3"></i>
+                <h5>Leave Report</h5>
+                <p class="text-muted">View leave utilization by type</p>
+                <a asp-action="LeaveReport" asp-controller="Reports" class="btn btn-outline-warning">
+                    <i class="fas fa-eye me-2"></i> View Report
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-file-contract fa-3x text-info mb-3"></i>
+                <h5>Tax Report</h5>
+                <p class="text-muted">View yearly tax deductions</p>
+                <a asp-action="TaxReport" asp-controller="Reports" class="btn btn-outline-info">
+                    <i class="fas fa-eye me-2"></i> View Report
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

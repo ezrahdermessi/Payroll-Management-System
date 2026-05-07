@@ -1,0 +1,74 @@
+@model PayrollMS.Models.SalaryAdvance
+
+@{
+    ViewData["Title"] = "Apply for Salary Advance";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Apply for Salary Advance</h2>
+    <a asp-action="MyRequests" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i> Back
+    </a>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Advance Request Form</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Apply" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Amount Requested</label>
+                        <input asp-for="Amount" class="form-control" step="0.01" min="1" required />
+                        <small class="text-muted">Maximum: 3 times your basic salary</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Number of Installments</label>
+                        <select asp-for="InstallmentMonths" class="form-select">
+                            <option value="1">1 Month</option>
+                            <option value="2">2 Months</option>
+                            <option value="3">3 Months</option>
+                            <option value="4">4 Months</option>
+                            <option value="5">5 Months</option>
+                            <option value="6">6 Months</option>
+                        </select>
+                        <small class="text-muted">Maximum: 6 months</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason</label>
+                        <textarea asp-for="Reason" class="form-control" rows="3" placeholder="Enter reason for advance request"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-2"></i> Submit Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Terms & Conditions</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Maximum advance amount is 3 times your basic salary</li>
+                    <li class="list-group-item">Repayment period is 1-6 months</li>
+                    <li class="list-group-item">Deductions will be made from your monthly salary</li>
+                    <li class="list-group-item">You cannot apply for a new advance while having an active one</li>
+                    <li class="list-group-item">Requests are subject to approval by the administrator</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PayrollMs</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="d-flex">
+        <nav class="sidebar text-white p-0" style="min-height: 100vh; width: 260px; position: fixed;">
+            <div class="text-center mb-0">
+                <h4 class="text-white py-3 mb-0"><i class="fas fa-wallet me-2"></i> PayrollMs</h4>
+                <small class="text-muted d-block pb-3">Management System</small>
+            </div>
+            <ul class="nav flex-column pb-3">
+                @{
+                    var role = Context.Session.GetString("Role");
+                }
+                @if (role == "Admin")
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Dashboard" asp-action="Index">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Employees" asp-action="Index">
+                            <i class="fas fa-users"></i> Employees
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Payroll" asp-action="Index">
+                            <i class="fas fa-money-check-alt"></i> Payroll
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Leave" asp-action="Index">
+                            <i class="fas fa-calendar-alt"></i> Leave Management
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="SalaryAdvance" asp-action="Index">
+                            <i class="fas fa-hand-holding-usd"></i> Salary Advances
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Reports" asp-action="Index">
+                            <i class="fas fa-chart-bar"></i> Reports
+                        </a>
+                    </li>
+                    <li class="nav-item mt-3">
+                        <a class="nav-link text-white" asp-controller="Settings" asp-action="Index">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Dashboard" asp-action="EmployeeDashboard">
+                            <i class="fas fa-home"></i> My Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Employee" asp-action="MyPayslips">
+                            <i class="fas fa-file-invoice-dollar"></i> My Payslips
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Employee" asp-action="MyLeave">
+                            <i class="fas fa-calendar-check"></i> My Leave
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="SalaryAdvance" asp-action="MyRequests">
+                            <i class="fas fa-hand-holding-usd"></i> Salary Advance
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Employee" asp-action="Profile">
+                            <i class="fas fa-user-cog"></i> My Profile
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+
+        <div class="main-content" style="margin-left: 260px; flex: 1;">
+            <nav class="navbar navbar-expand-lg bg-white border-bottom">
+                <div class="container-fluid px-4">
+                    <button class="btn btn-link d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
+                        <i class="fas fa-bars fa-lg text-dark"></i>
+                    </button>
+                    <div class="d-flex align-items-center ms-auto">
+                        <span class="me-3 fw-500">Welcome, <strong>@Context.Session.GetString("FullName")</strong></span>
+                        <div class="dropdown">
+                            <button class="btn btn-link text-dark p-0" type="button" data-bs-toggle="dropdown">
+                                @{
+                                    var profileImageUrl = ViewBag.ProfileImage as string;
+                                }
+                                @if (!string.IsNullOrEmpty(profileImageUrl))
+                                {
+                                    <img src="@profileImageUrl" alt="Profile" class="rounded-circle" style="width: 36px; height: 36px; object-fit: cover; border: 2px solid #4f46e5;">
+                                }
+                                else
+                                {
+                                    <div class="avatar-circle">
+                                        @{
+                                            var fullName = Context.Session.GetString("FullName") ?? "";
+                                            var initials = string.Join("", fullName.Split(' ').Take(2).Select(s => s.FirstOrDefault()));
+                                        }
+                                        @initials.ToUpper()
+                                    </div>
+                                }
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                @if (role == "Admin")
+                                {
+                                    <li><a class="dropdown-item" asp-controller="Settings" asp-action="Index"><i class="fas fa-cog me-2"></i> Settings</a></li>
+                                }
+                                else
+                                {
+                                    <li><a class="dropdown-item" asp-controller="Employee" asp-action="Profile"><i class="fas fa-user me-2"></i> My Profile</a></li>
+                                }
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i> @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Info"] != null)
+                {
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        <i class="fas fa-info-circle me-2"></i> @TempData["Info"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

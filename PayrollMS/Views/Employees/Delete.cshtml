@@ -1,0 +1,49 @@
+@model PayrollMS.Models.Employee
+
+@{
+    ViewData["Title"] = "Terminate Employee";
+}
+
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0 text-danger">Terminate Employee</h4>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to terminate this employee? This will set their status to "Terminated".</p>
+                <dl class="row">
+                    <dt class="col-sm-4">Employee No</dt>
+                    <dd class="col-sm-8">@Model.EmployeeNo</dd>
+                    
+                    <dt class="col-sm-4">Name</dt>
+                    <dd class="col-sm-8">@Model.FirstName @Model.LastName</dd>
+                    
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+                    
+                    <dt class="col-sm-4">Department</dt>
+                    <dd class="col-sm-8">@Model.Department</dd>
+                    
+                    <dt class="col-sm-4">Position</dt>
+                    <dd class="col-sm-8">@Model.Position</dd>
+                    
+                    <dt class="col-sm-4">Current Status</dt>
+                    <dd class="col-sm-8">@Model.Status</dd>
+                </dl>
+                
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-user-times me-2"></i> Terminate
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,201 @@
+@{
+    ViewData["Title"] = "My Dashboard";
+    var employee = ViewBag.Employee as PayrollMS.Models.Employee;
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-4">Welcome, @employee?.FirstName!</h2>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card border-primary shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-2">My Salary</h6>
+                        <h4 class="mb-0">@employee?.BasicSalary.ToString("N2")</h4>
+                    </div>
+                    <div class="text-primary">
+                        <i class="fas fa-money-check-alt fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-warning shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-2">Pending Leave</h6>
+                        <h4 class="mb-0">@ViewBag.PendingLeave</h4>
+                    </div>
+                    <div class="text-warning">
+                        <i class="fas fa-calendar-alt fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-success shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-2">Approved Leave</h6>
+                        <h4 class="mb-0">@ViewBag.ApprovedLeaveDays days</h4>
+                    </div>
+                    <div class="text-success">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-info shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-2">Payslips</h6>
+                        <h4 class="mb-0">@ViewBag.MyPayrolls.Count</h4>
+                    </div>
+                    <div class="text-info">
+                        <i class="fas fa-file-invoice fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-file-invoice me-2 text-primary"></i>Recent Payslips</h5>
+                    <a asp-controller="Employee" asp-action="MyPayslips" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Period</th>
+                                <th>Net Pay</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var payroll in ViewBag.MyPayrolls)
+                            {
+                                <tr>
+                                    <td>@payroll.PayrollRun.PayPeriodStart.ToString("MMM yyyy")</td>
+                                    <td class="text-success">@payroll.NetPay.ToString("N2")</td>
+                                    <td>
+                                        <a asp-controller="Employee" asp-action="ViewPayslip" asp-route-id="@payroll.Id" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                            @if (ViewBag.MyPayrolls.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-3">No payslips available</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-calendar-alt me-2 text-warning"></i>My Leave Requests</h5>
+                    <a asp-controller="Employee" asp-action="MyLeave" class="btn btn-sm btn-outline-warning">View All</a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Type</th>
+                                <th>Dates</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var leave in ViewBag.MyLeaveRequests)
+                            {
+                                <tr>
+                                    <td>@leave.LeaveType?.Name</td>
+                                    <td>@leave.StartDate.ToString("dd/MM") - @leave.EndDate.ToString("dd/MM")</td>
+                                    <td>
+                                        @if (leave.Status == "Pending")
+                                        {
+                                            <span class="badge bg-warning">Pending</span>
+                                        }
+                                        else if (leave.Status == "Approved")
+                                        {
+                                            <span class="badge bg-success">Approved</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Rejected</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                            @if (ViewBag.MyLeaveRequests.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-3">No leave requests</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-rocket me-2 text-success"></i>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <a asp-controller="Employee" asp-action="MyPayslips" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-file-invoice me-2"></i> View Payslips
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a asp-controller="Employee" asp-action="MyLeave" class="btn btn-outline-warning w-100">
+                            <i class="fas fa-calendar-plus me-2"></i> Request Leave
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a asp-controller="Employee" asp-action="Profile" class="btn btn-outline-info w-100">
+                            <i class="fas fa-user me-2"></i> My Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

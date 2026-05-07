@@ -1,0 +1,140 @@
+@model PayrollMS.Models.Company
+
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Company Settings</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Company Information</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Index" method="post">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Company Name</label>
+                            <input asp-for="Name" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Registration No</label>
+                            <input asp-for="RegistrationNo" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+                        <input asp-for="Address" class="form-control" />
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">City</label>
+                            <input asp-for="City" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">State</label>
+                            <input asp-for="State" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Zip Code</label>
+                            <input asp-for="ZipCode" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Country</label>
+                            <input asp-for="Country" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Phone</label>
+                            <input asp-for="Phone" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Email</label>
+                            <input asp-for="Email" type="email" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Website</label>
+                            <input asp-for="Website" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Tax File No</label>
+                            <input asp-for="TaxFileNo" class="form-control" />
+                        </div>
+                    </div>
+
+                    <h5 class="mt-4 mb-3 text-primary">Statutory Numbers</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">EPF No</label>
+                            <input asp-for="EpfNo" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">SOCSO No</label>
+                            <input asp-for="SocsoNo" class="form-control" />
+                        </div>
+                    </div>
+
+                    <h5 class="mt-4 mb-3 text-primary">Contribution Rates (%)</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">EPF Employee %</label>
+                            <input asp-for="EpfEmployeeRate" type="number" step="0.01" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">EPF Employer %</label>
+                            <input asp-for="EpfEmployerRate" type="number" step="0.01" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">SOCSO Employee %</label>
+                            <input asp-for="SocsoEmployeeRate" type="number" step="0.01" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">SOCSO Employer %</label>
+                            <input asp-for="SocsoEmployerRate" type="number" step="0.01" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i> Save Settings
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Organization Setup</h5>
+            </div>
+            <div class="card-body">
+                <a asp-action="Departments" class="btn btn-outline-primary w-100 mb-2">
+                    <i class="fas fa-building me-2"></i> Manage Departments
+                </a>
+                <a asp-action="Positions" class="btn btn-outline-success w-100 mb-2">
+                    <i class="fas fa-briefcase me-2"></i> Manage Positions
+                </a>
+                <hr>
+                <a asp-action="PayrollItems" class="btn btn-outline-warning w-100 mb-2">
+                    <i class="fas fa-list me-2"></i> Payroll Items
+                </a>
+                <a asp-controller="Leave" asp-action="LeaveTypes" class="btn btn-outline-info w-100">
+                    <i class="fas fa-calendar me-2"></i> Leave Types
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

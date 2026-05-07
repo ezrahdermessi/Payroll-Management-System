@@ -1,0 +1,183 @@
+@model PayrollMS.Models.Employee
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Edit Employee</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <input type="hidden" asp-for="Id" />
+                    
+                    <h5 class="mb-3 text-primary">Personal Information</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Employee No *</label>
+                            <input asp-for="EmployeeNo" class="form-control" readonly />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">First Name *</label>
+                            <input asp-for="FirstName" class="form-control" required />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Last Name</label>
+                            <input asp-for="LastName" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Other Names</label>
+                            <input asp-for="OtherNames" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Email *</label>
+                            <input asp-for="Email" type="email" class="form-control" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Phone</label>
+                            <input asp-for="Phone" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Date of Birth</label>
+                            <input asp-for="DateOfBirth" type="date" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">IC Number</label>
+                            <input asp-for="ICNo" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Gender</label>
+                            <select asp-for="Gender" class="form-select">
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Nationality</label>
+                            <input asp-for="Nationality" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+                        <input asp-for="Address" class="form-control" />
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">City</label>
+                            <input asp-for="City" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">State</label>
+                            <input asp-for="State" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Zip Code</label>
+                            <input asp-for="ZipCode" class="form-control" />
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3 text-primary mt-4">Employment Details</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Join Date</label>
+                            <input asp-for="JoinDate" type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Department</label>
+                            <input asp-for="Department" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Position</label>
+                            <input asp-for="Position" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Employment Type</label>
+                            <select asp-for="EmploymentType" class="form-select">
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Intern">Intern</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Basic Salary</label>
+                            <input asp-for="BasicSalary" type="number" step="0.01" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Hourly Rate</label>
+                            <input asp-for="HourlyRate" type="number" step="0.01" class="form-control" />
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3 text-primary mt-4">Bank Information</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Bank Name</label>
+                            <input asp-for="BankName" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Account Number</label>
+                            <input asp-for="BankAccountNo" class="form-control">
+                        <div class="col-md />
+                        </div-4">
+                            <label class="form-label">Account Name</label>
+                            <input asp-for="BankAccountName" class="form-control" />
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3 text-primary mt-4">Statutory Information</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Tax File No</label>
+                            <input asp-for="TaxFileNo" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">EPF No</label>
+                            <input asp-for="EpfNo" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">SOCSO No</label>
+                            <input asp-for="SocsoNo" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Status</label>
+                            <select asp-for="Status" class="form-select">
+                                <option value="Active">Active</option>
+                                <option value="Terminated">Terminated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i> Update Employee
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i> Back to List
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

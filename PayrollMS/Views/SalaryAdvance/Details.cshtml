@@ -1,0 +1,127 @@
+@model PayrollMS.Models.SalaryAdvance
+
+@{
+    ViewData["Title"] = "Salary Advance Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Salary Advance Details</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i> Back to List
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Employee Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Employee Name</dt>
+                    <dd class="col-sm-8">@Model.Employee?.FirstName @Model.Employee?.LastName</dd>
+                    <dt class="col-sm-4">Employee No</dt>
+                    <dd class="col-sm-8">@Model.Employee?.EmployeeNo</dd>
+                    <dt class="col-sm-4">Department</dt>
+                    <dd class="col-sm-8">@Model.Employee?.Department</dd>
+                    <dt class="col-sm-4">Basic Salary</dt>
+                    <dd class="col-sm-8">@Model.Employee?.BasicSalary.ToString("N2")</dd>
+                </dl>
+            </div>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Advance Details</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Request Date</dt>
+                    <dd class="col-sm-8">@Model.RequestDate.ToString("dd MMM yyyy")</dd>
+                    <dt class="col-sm-4">Amount</dt>
+                    <dd class="col-sm-8">@Model.Amount.ToString("N2")</dd>
+                    <dt class="col-sm-4">Installments</dt>
+                    <dd class="col-sm-8">@Model.InstallmentMonths months</dd>
+                    <dt class="col-sm-4">Monthly Deduction</dt>
+                    <dd class="col-sm-8">@Model.MonthlyDeduction.ToString("N2")</dd>
+                    <dt class="col-sm-4">Total Deducted</dt>
+                    <dd class="col-sm-8">@Model.TotalDeducted.ToString("N2")</dd>
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.Status == "Pending")
+                        {
+                            <span class="badge bg-warning">Pending</span>
+                        }
+                        else if (Model.Status == "Approved")
+                        {
+                            <span class="badge bg-success">Approved</span>
+                        }
+                        else if (Model.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">Rejected</span>
+                        }
+                        else if (Model.Status == "Repaid")
+                        {
+                            <span class="badge bg-info">Repaid</span>
+                        }
+                    </dd>
+                    <dt class="col-sm-4">Reason</dt>
+                    <dd class="col-sm-8">@Model.Reason</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        @if (Model.Status == "Pending")
+        {
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Process Request</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Approve" asp-route-id="@Model.Id" method="post" class="mb-3">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="mb-3">
+                            <label class="form-label">Remarks (Optional)</label>
+                            <input type="text" name="remarks" class="form-control" placeholder="Add remarks..." />
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 mb-2">
+                            <i class="fas fa-check me-2"></i> Approve Request
+                        </button>
+                    </form>
+                    <form asp-action="Reject" asp-route-id="@Model.Id" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="mb-3">
+                            <label class="form-label">Rejection Reason (Optional)</label>
+                            <input type="text" name="remarks" class="form-control" placeholder="Reason for rejection..." />
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100">
+                            <i class="fas fa-times me-2"></i> Reject Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Approval Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Processed By</dt>
+                    <dd class="col-sm-8">@(Model.Approver?.FullName ?? "-")</dd>
+                    <dd class="col-sm-8">@(Model.ApprovedDate?.ToString("dd MMM yyyy") ?? "-")</dd>
+                    <dd class="col-sm-8">@(Model.Remarks ?? "-")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
